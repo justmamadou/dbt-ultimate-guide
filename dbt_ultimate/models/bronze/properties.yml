@@ -1,0 +1,51 @@
+models:
+  - name: bronze_date
+    config:
+      description: "Bronze table for date dimension"
+      materialized: view
+      schema: bronze
+
+  - name: bronze_customer
+    config:
+      description: "Bronze table for customer dimension"
+      materialized: view
+      schema: bronze
+
+  - name: bronze_sales
+    columns:
+      - name: sales_id
+        description: "Unique identifier for each sale"
+        tests:
+          - unique
+          - not_null
+      - name: gross_amount
+        tests:
+          - generic_non_negative
+
+
+
+  - name: bronze_store
+    columns:
+      - name: store_sk
+        description: "Unique identifier for each store"
+        tests:
+          - unique
+          - not_null
+
+      - name: store_name
+        description: "Name of the store"
+        tests:
+          - accepted_values: 
+              arguments: 
+                values: ["MegaMart Manhattan", "MegaMart Brooklyn", "MegaMart Austin", "MegaMart San Jose", "MegaMart Toronto"]
+              config:
+                severity: warn
+
+      - name: country
+        description: "country code"
+        tests:
+          - accepted_values:
+              arguments:
+                values: [ "USA", "Canada", "Mexico"]
+              config:
+                severity: warn
